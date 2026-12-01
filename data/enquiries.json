@@ -1,0 +1,26 @@
+[
+  {
+    "id": "TSS-2027-002-938",
+    "parentName": "vijay .r",
+    "phone": "7845673514",
+    "email": "harish2025at@gmail.com",
+    "grade": "Montessori (Pre-KG – UKG)",
+    "source": "Apply for Admission (2027–28)",
+    "message": "testing process",
+    "status": "New",
+    "notes": "",
+    "createdAt": "2026-11-30T05:57:10.495Z"
+  },
+  {
+    "id": "TSS-2027-001-368",
+    "parentName": "Harish A",
+    "phone": "7339096528",
+    "email": "harish2025at@gmail.com",
+    "grade": "General / Contact Inquiry",
+    "source": "Contact Us Inquiry",
+    "message": "testing process",
+    "status": "New",
+    "notes": "",
+    "createdAt": "2026-11-30T05:53:22.758Z"
+  }
+]
