@@ -1,4 +1,4 @@
-CREATE DATABASE IF NOT EXISTS the_scholar_school
+﻿CREATE DATABASE IF NOT EXISTS the_scholar_school
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
@@ -14,8 +14,19 @@ CREATE TABLE IF NOT EXISTS enquiries (
   message TEXT,
   status ENUM('New', 'Contacted', 'Visit Scheduled', 'Admitted', 'Closed') DEFAULT 'New',
   notes TEXT,
+  follow_up_date DATE NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS enquiry_activity (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  enquiry_id VARCHAR(32) NOT NULL,
+  actor_email VARCHAR(160) NOT NULL DEFAULT 'system',
+  action VARCHAR(40) NOT NULL,
+  detail VARCHAR(500) DEFAULT '',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_activity_enquiry (enquiry_id, created_at)
 );
 
 CREATE TABLE IF NOT EXISTS gallery_photos (
@@ -28,5 +39,15 @@ CREATE TABLE IF NOT EXISTS gallery_photos (
   width INT DEFAULT 1280,
   height INT DEFAULT 853,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS admin_users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(160) NOT NULL UNIQUE,
+  role ENUM('ADMIN', 'SUPER_ADMIN') NOT NULL DEFAULT 'SUPER_ADMIN',
+  password_hash VARCHAR(255) NOT NULL,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
